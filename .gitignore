@@ -1,0 +1,11 @@
+# Node modules
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

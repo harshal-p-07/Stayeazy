@@ -1,0 +1,39 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Listings</title>
+</head>
+<body>
+    
+    <!--<% for(listing of allListings){ %>
+    <li><a href="listings/<%=listing._id %>"><%= listing.title %></a></li>
+
+    <%} %> -->
+    
+    <div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-2">
+        <% for(listing of allListings){ %>
+            <a href="/listings/<%=listing._id%>" class="listing-link">
+
+<div class="card col listing-card" >
+<img src="<%= listing.image.url || 'https://images.unsplash.com/photo-1526481280698-8fccf772f3e1?auto=format&fit=crop&w=800&q=60' %>" 
+     class="card-img-top" 
+     alt="al-image" style="height:20rem">
+
+  <div class="card-body">
+    <p class="card-text"><b><%=listing.title%></b><br>&#8377;<%= listing.price ? Number(listing.price).toLocaleString("en-IN") : "N/A" %> </p>
+  </div>
+  
+</div>
+</a>
+<%} %>
+
+    </div>
+    
+
+    
+</body>
+</html>
+
